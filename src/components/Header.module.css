@@ -1,0 +1,85 @@
+/* Header.module.css */
+
+.header {
+  width: 100%;
+  height: 70px; /* 헤더 표준 높이 */
+  background-color: #0B1020; /* 디자인 시스템 다크 배경색 */
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* 💡 좌, 우, 중앙으로 요소를 갈라놓는 핵심 코드 */
+  padding: 0 30px; /* 양 끝에서 약간 띄우기 (타이틀 여백과 통일감 유지) */
+  box-sizing: border-box;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05); /* 은은한 구분선 */
+}
+
+/* 1. 왼쪽: 로고 */
+.logoWrapper {
+    flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.logo {
+  /* 이미지 비율과 크기는 깔끔하게 CSS로 관리합니다 */
+  width: 200px;
+  height: auto;
+  cursor: pointer;
+}
+
+/* 2. 가운데: 내비게이션 메뉴 */
+.navMenu {
+    flex: 1;
+  display: flex;
+  gap: 32px; /* 메뉴 글자들 사이의 간격 */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  justify-content: center;
+}
+
+.navItem {
+  color: #ffffff;
+  font-size: 14px; /* 💡 디자인 시스템: Body 16px */
+  font-weight: 500; /* Regular */
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+/* 마우스를 올렸을 때 포인트 컬러(Electric Blue)로 변경되게 설정 */
+.navItem:hover {
+  color: #38BDF8; 
+}
+
+/* 3. 오른쪽: 로그인 버튼 */
+.loginBtnWrapper {
+  flex: 1; /* 💡 화면 너비의 1/3을 차지하게 함 */
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* 오른쪽 정렬 */
+}
+
+.loginBtn {
+  background-color: transparent;
+  color: #ffffff;
+  /* 💡 디자인 시스템: Tag 12px Medium 적용 */
+  font-size: 12px;
+  font-weight: 500; /* Medium */
+  
+  /* 세련된 보더라인 스타일 (Electric Blue 테두리) */
+  border: 1px solid #38BDF8;
+  border-radius: 20px;
+  padding: 8px 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* 마우스를 올렸을 때 칵테일바 네온 느낌으로 반전 채우기 효과 */
+.loginBtn:hover {
+  background-color: #38BDF8;
+  color: #0B1020; /* 글씨색은 어둡게 반전 */
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.5); /* 은은한 네온 발광 */
+}

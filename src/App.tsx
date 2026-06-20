@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import './App.css'
-import MoodMix from './component/moodmix'
+import MoodMix from './components/Moodmix'
 
 function App() {
   const [count, setCount] = useState(0)

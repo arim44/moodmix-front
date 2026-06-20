@@ -1,0 +1,54 @@
+/* 웹사이트 전체 혹은 홈 영역의 기본 배경 설정 */
+.pageWrapper {
+  background-color: #0B1020; /* 시스템 기본 다크 배경색 */
+  color: #ffffff;
+  font-family: 'Pretendard', sans-serif;
+  width: 100%;
+}
+
+/* 홈 페이지 전체 배경을 감싸는 스타일 */
+.homeContainer {
+  width: 100%;
+  background-image: url('/images/moodmixBackImg04.png'); 
+  background-size: 100% auto;       
+  background-position: top center;  
+  background-repeat: no-repeat; 
+  padding: 50px 0 280px 0; 
+  
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* 자식 요소들을 무조건 왼쪽 정렬 */
+}
+
+/* 디자인 시스템: Hero 64px Bold + 칵테일바 네온 그라데이션 적용 */
+.homeTitleContainer {
+  display: flex;
+  flex-direction: column;   /* 💡 글씨를 아래로 확실하게 내리는 핵심 코드 */
+  align-items: flex-start;  /* 💡 글씨들을 왼쪽 라인에 바짝 맞추는 핵심 코드 */
+  gap: 8px;                 
+  width: 100%;              /* 💡 상자를 가로로 길게 펼쳐 정렬 기준을 왼쪽 끝으로 고정 */
+  /* 완전히 붙이고 싶다면 0px, 약간의 숨구멍을 주려면 16px ~ 24px을 추천합니다. */
+  padding-left: 50px;       
+}
+
+.homeTitle {
+  font-size: 64px; 
+  font-weight: 700; 
+  letter-spacing: -0.02em; 
+  
+  /* 🎨 칵테일바 컨셉 네온 그라데이션 컬러 */
+  background: linear-gradient(135deg, #38BDF8 0%, #EC4899 100% );
+  -webkit-background-clip: text;
+  background-clip: text; 
+  -webkit-text-fill-color: transparent;
+  
+  /* 🌟 글씨 잘림 방지 및 블록화 */
+  line-height: 1.2;          
+  padding: 4px 0;
+  display: inline-block;
+
+  text-align: left;
+
+  /* 🌟 네온 감성 효과 */
+  filter: drop-shadow(0px 4px 12px rgba(236, 72, 153, 0.3));
+}
