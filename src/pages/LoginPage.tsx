@@ -22,6 +22,7 @@ export default function LoginPage() {
                 "accessToken", res.data.access_token
             );
             alert("로그인 성공");
+            // 나중에 지우기
             console.log("토큰", res.data.access_token);
 
             navigate("/");

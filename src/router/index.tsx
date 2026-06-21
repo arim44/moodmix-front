@@ -5,6 +5,10 @@ import CocktailListPage from "../pages/CocktailListPage";
 import HomePage from "../pages/HomePage";
 import CocktailDetailPage from "../pages/CocktailDetailPage";
 import LoginPage from "../pages/LoginPage";
+import MixboardPage from "../pages/MixboardPage";
+import FavoritesPage from "../pages/FavoritesPage";
+import RecommendPage from "../pages/RecommendPage";
+import PostDetailPage from "../pages/PostDetailPage";
 
 export const router = createBrowserRouter([
     // 홈
@@ -15,5 +19,12 @@ export const router = createBrowserRouter([
     {path: "/cocktails", element: <CocktailListPage />},
     // 칵테일 상세페이지
     {path: "/cocktails/:id", element: <CocktailDetailPage />},
+    // 칵테일 믹스보드
+    {path: "/posts", element: <MixboardPage />},
+    // 믹스보드 상세페이지
+    {path: "/posts/:id", element: <PostDetailPage />},
+    // 즐겨찾기
+    {path: "/favorites", element: <FavoritesPage />},
     // 칵테일 추천
+    {path: "/cocktails/recommend", element: <RecommendPage />},
 ]);

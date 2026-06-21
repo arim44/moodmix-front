@@ -1,73 +1,71 @@
-# React + TypeScript + Vite
+# MoodMix Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+칵테일 추천 및 커뮤니티 서비스 MoodMix의 프론트엔드 프로젝트입니다.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+* React
+* TypeScript
+* Vite
+* React Router
+* Axios
 
-## React Compiler
+## 주요 기능
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 회원
 
-## Expanding the ESLint configuration
+* 로그인
+* JWT 기반 인증
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 칵테일
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+* 칵테일 목록 조회
+* 칵테일 상세 조회
+* 칵테일 검색
+* 재료 기반 추천
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### 즐겨찾기
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+* 즐겨찾기 등록
+* 즐겨찾기 조회
+* 즐겨찾기 삭제
+
+### 게시판
+
+* 게시글 CRUD
+* 이미지 업로드
+
+## 환경 변수
+
+```env
+VITE_API_URL=http://localhost:3000
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 실행 방법
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+npm install
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+npm run dev
+```
+
+## 프로젝트 구조
+
+```text
+src
+ ├─ api
+ ├─ pages
+ ├─ components
+ ├─ router
+ ├─ types
+ ├─ hooks
+ └─ styles
+```
+
+## Backend 연결
+
+기본 API 주소
+
+```text
+http://localhost:3000
 ```

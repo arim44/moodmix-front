@@ -19,6 +19,21 @@ function Header() {
         navigate('/cocktails');
     };
 
+    // 칵테일 추천 페이지로 이동
+     const handleRecommendClick = () => {
+        navigate('/cocktails/recommend');
+    };
+
+    // 믹스보드 페이지로 이동
+     const handleMixboardClick = () => {
+        navigate('/posts');
+    };
+
+    // 즐겨찾기 페이지로 이동
+     const handleFavoritesClick = () => {
+        navigate('/favorites');
+    };
+
     return (
         <header className={styles.header}>
             <div className={styles.logoWrapper} onClick={handleLogoClick}>
@@ -29,8 +44,12 @@ function Header() {
             <ul className={styles.navMenu}>
                 <li className={styles.navItem} 
                     onClick={handleCocktailClick}>COCKTAILS</li>
-                <li className={styles.navItem}>RECOMMEND</li>
-                <li className={styles.navItem}>MIX BOARD</li>
+                <li className={styles.navItem}
+                    onClick={handleRecommendClick}>RECOMMEND</li>
+                <li className={styles.navItem}
+                    onClick={handleMixboardClick}>MIX BOARD</li>
+                <li className={styles.navItem}
+                    onClick={handleFavoritesClick}>FAVORITES</li>
             </ul>
             <div className={styles.loginBtnWrapper}>
                 <button className={styles.loginBtn} 
