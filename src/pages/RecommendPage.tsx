@@ -5,7 +5,10 @@ import { useNavigate } from "react-router-dom";
 export default function RecommendPage() {
     const navigate = useNavigate();
     return (
-        <div></div>
+        <div>
+            <h1>나만의 칵테일 추천</h1>
+            <p> 🍹 내 재료로 찾는 칵테일 추천</p>
+        </div>
     );
 }
 

@@ -22,10 +22,10 @@ export default function PostDetailPage() {
     return (
         <div>
             <h1>{post.title}</h1>
-            {post.imageUrl && (
-                <img src={post.imageUrl} width={400} />)}
-            <p>{post.content}</p>
             <p>{post.author.nickname}</p>
+            <p>{post.content}</p>            
+            {post.imageUrl && (
+                <img src={post.imageUrl} width={400} />)}            
         </div>
     );
 }

@@ -1,0 +1,5 @@
+.content {
+  padding-top: 70px; /* 헤더 높이 */
+  padding-bottom: 70px; /* 푸터 고정이면 */
+  /* min-height: 100vh; */
+}

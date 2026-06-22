@@ -1,16 +1,150 @@
-
-.titleItem {
-  color: #000000;
-  font-size: 14px; /* 💡 디자인 시스템: Body 16px */
-  font-weight: 10; /* Regular */
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: color 0.2s ease;
+/* ==========================================
+   1. 전체 페이지 배경 및 레이아웃 정의
+   ========================================== */
+.container {
+  min-height: 100vh;
+  background-color: #0A0A0E; /* 럭셔리 라운지 느낌의 딥 다크 배경 */
+  padding: 40px 20px;
+  color: #FFFFFF;
 }
 
-/* 마우스를 올렸을 때 포인트 컬러(Electric Blue)로 변경되게 설정 */
-.navItem:hover {
+/* 깔끔한 흰색 */
+/* .pageTitle {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 32px;
+  text-align: center;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+} */
+
+/* 미세한 그라데이션 적용 */
+.pageTitle {
+  font-size: 32px; /* 폰트 크기를 살짝 키워 시원하게 */
+  font-weight: 800; /* 조금 더 두껍게 감각적으로 */
+  margin-bottom: 40px;
+  text-align: center;
+  letter-spacing: -0.03em;
+  
+  /* 하이엔드 테크 감성 글자 그라데이션 */
+  background: linear-gradient(180deg, #FFFFFF 30%, #CBD5E1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 텍스트에 은은한 백글로우(Shadow) */
+/* .pageTitle {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  text-align: center;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  
+  /* 눈에 튀지 않는 극도의 은은한 고급 바 조명 느낌 */
+  /* text-shadow: 0 0 20px rgba(255, 255, 255, 0.15); */
+/* } */
+
+/* ==========================================
+   2. 💡 칵테일 카드 격자 배치 (한 줄에 3개 고정)
+   ========================================== */
+.cardGrid {
+  display: grid;
+  /* 정확히 가로 3분할 픽스 */
+  /* grid-template-columns: repeat(3, 1fr);  */
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 32px; /* 카드 사이의 간격 */
+  max-width: 1000px; /* 전체 그리드의 최대 가로 폭 */
+  margin: 0 auto; /* 화면 중앙 정렬 */
+}
+
+/* 태블릿이나 모바일 대응 반응형 */
+@media (max-width: 768px) {
+  .cardGrid {
+    grid-template-columns: repeat(2, 1fr); /* 패드 크기에서는 한 줄에 2개 */
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cardGrid {
+    grid-template-columns: repeat(1, 1fr); /* 모바일 폰에서는 한 줄에 1개 */
+  }
+}
+
+/* ==========================================
+   3. 💡 글래스모피즘 카드 스타일
+   ========================================== */
+.card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.03); /* 투명한 흰색 레이어 */
+  backdrop-filter: blur(16px); /* 애플 비전프로풍 블러 효과 */
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08); /* 미세한 유리 테두리 */
+  border-radius: 20px; /* 둥근 모서리 */
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); /* 부드러운 애니메이션 */
+  overflow: hidden;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); /* 은은한 그림자 */
+}
+
+/* 마우스 오버(Hover) 시 Electric Blue 네온 글로우 효과 */
+.card:hover {
+  transform: translateY(-8px); /* 위로 살짝 떠오르는 효과 */
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(56, 189, 248, 0.4); /* 테두리를 블루 네온으로 */
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.2), /* 내부 네온 발광 */
+              0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ==========================================
+   4. 이미지 및 텍스트 컴포넌트 세부 디자인
+   ========================================== */
+.imageWrapper {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02); /* 이미지 뒤 투명 레이어 */
+}
+
+.cardImage {
+  width: 85%;
+  height: 85%;
+  object-fit: contain;
+  transition: transform 0.4s ease;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.3)); /* 이미지 자체 그림자 */
+}
+
+/* 호버 시 이미지 리액션 */
+.card:hover .cardImage {
+  transform: scale(1.08) rotate(2deg);
+}
+
+/* 💡 디자인 시스템 타이틀 텍스트 (정리 완료) */
+.titleItem {
+  color: #E2E8F0; /* 다크모드용 밝은 그레이 */
+  font-size: 16px; /* 디자인 시스템 가이드 반영 (Body 16px) */
+  font-weight: 500; 
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* 글자가 박스를 넘어가면 ... 처리 */
+  width: 100%;
+  transition: color 0.3s ease;
+}
+
+/* 카드가 호버될 때 텍스트 색상 일렉트릭 블루로 변경 */
+.card:hover .titleItem {
   color: #38BDF8; 
 }

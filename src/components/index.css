@@ -1,8 +1,15 @@
 html,
-body {
+
+body,
+#root {
   margin: 0;
   padding: 0;
-  height: 100%;
-  overflow: hidden; /* body 전체에 스크롤이 생기지 않도록 */
+  min-height: 100vh;
+  background-color: #0B1020;
+}
+
+body {
+  /* body 전체에 스크롤이 생기지 않도록 */
+  /* overflow: hidden;  */
   user-select: none;
 }

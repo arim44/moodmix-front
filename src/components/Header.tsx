@@ -2,7 +2,17 @@ import { useNavigate } from 'react-router-dom';
 import styles from './Header.module.css'
 
 function Header() {
-      const navigate = useNavigate();
+    const navigate = useNavigate();
+    
+    // 로그인 여부
+    const isLogin = !!localStorage.getItem("accessToken");
+
+    // 로그아웃 이벤트
+    const handleLogout = () =>{
+        localStorage.removeItem("accessToken");
+        alert("로그아웃 되었습니다.");
+        navigate('/');
+    };
 
     // 로고 누르면 홈으로 이동
     const handleLogoClick = () => {
@@ -45,15 +55,20 @@ function Header() {
                 <li className={styles.navItem} 
                     onClick={handleCocktailClick}>COCKTAILS</li>
                 <li className={styles.navItem}
-                    onClick={handleRecommendClick}>RECOMMEND</li>
+                    onClick={handleRecommendClick}>FIND MY DRINK</li>
                 <li className={styles.navItem}
                     onClick={handleMixboardClick}>MIX BOARD</li>
                 <li className={styles.navItem}
                     onClick={handleFavoritesClick}>FAVORITES</li>
             </ul>
             <div className={styles.loginBtnWrapper}>
-                <button className={styles.loginBtn} 
+                {isLogin ? (
+                    <button className={styles.loginBtn} 
+                    onClick={handleLogout}>Logout</button>
+                ) : (
+                    <button className={styles.loginBtn} 
                     onClick={handleLoginClick}>Login</button>
+                )}                
             </div>
         </header>
     )
